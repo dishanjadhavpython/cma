@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | PM Internship Scheme</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-bg">
+
+  <div class="auth-wrap">
+    <div class="auth-card hover-soft">
+
+      <!-- LEFT: LOGIN FORM -->
+      <div>
+        <h1>Welcome Back</h1>
+        <p class="muted">Select your role and continue to your dashboard.</p>
+
+        <form class="form" method="POST" action="{{ url_for('login') }}">
+          <label>Login As</label>
+          <select id="roleSelect" name="role" required>
+            <option value="">Select Role</option>
+            <option value="seeker">Intern Seeker</option>
+            <option value="company">Company (Intern Provider)</option>
+            <option value="admin">Authorizer (Admin)</option>
+          </select>
+
+          <label>Email</label>
+          <input id="emailInput" type="email" name="email" placeholder="example@gmail.com" required>
+
+          <label>Password</label>
+          <div class="password-row">
+            <input id="passwordInput" type="password" name="password" placeholder="Enter password" required>
+            <button class="icon-btn" type="button" id="togglePass">Show</button>
+          </div>
+
+          <div class="row-between">
+            <a class="muted-link" href="#">Forgot password?</a>
+            <span class="muted tiny">Secure login</span>
+          </div>
+
+          <button class="btn btn-primary full" type="submit">Continue →</button>
+          <a class="btn btn-outline full" href="{{ url_for('signup') }}">Create Account</a>
+        </form>
+      </div>
+
+      <!-- RIGHT: INFO BOX -->
+      <div class="mini-card">
+        <h3>What you get</h3>
+        <ul class="clean-list">
+          <li>Internships ranked by score</li>
+          <li>Fairness-aware allocation support</li>
+          <li>Clear status tracking</li>
+        </ul>
+        <p class="muted tiny" style="margin-top:10px;">
+          This is a lightweight prototype built for smooth performance across devices.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

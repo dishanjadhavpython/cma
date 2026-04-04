@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-bg">
+
+  <div class="auth-wrap">
+    <div class="auth-card hover-soft" style="grid-template-columns:1fr;">
+      <h1>Create Account</h1>
+      <p class="muted">Register your role to continue</p>
+
+      <form class="form" method="POST" action="{{ url_for('signup') }}">
+        <label>Register As</label>
+        <select name="role" required>
+          <option value="">Select Role</option>
+          <option value="seeker">Intern Seeker</option>
+          <option value="company">Company</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button class="btn btn-primary full" type="submit">Create Account</button>
+        <a class="btn btn-outline full" href="{{ url_for('login') }}">Back to Login</a>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
